@@ -1,0 +1,39 @@
+import java.util.Scanner;
+
+public class VotingSystem {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        int candidateA = 0, candidateB = 0;
+        int choice;
+
+        System.out.println("--- Simple Voting System ---");
+        
+        while (true) {
+            System.out.println("\nCast your vote:");
+            System.out.println("1. Candidate A");
+            System.out.println("2. Candidate B");
+            System.out.println("0. End Voting & Show Results");
+            System.out.print("Enter choice: ");
+            
+            choice = scanner.nextInt();
+
+            if (choice == 1) {
+                candidateA++;
+                System.out.println("Vote recorded for Candidate A.");
+            } else if (choice == 2) {
+                candidateB++;
+                System.out.println("Vote recorded for Candidate B.");
+            } else if (choice == 0) {
+                break;
+            } else {
+                System.out.println("Invalid choice. Try again.");
+            }
+        }
+
+        System.out.println("\n--- Final Results ---");
+        System.out.println("Candidate A: " + candidateA + " votes");
+        System.out.println("Candidate B: " + candidateB + " votes");
+
+        scanner.close();
+    }
+}
